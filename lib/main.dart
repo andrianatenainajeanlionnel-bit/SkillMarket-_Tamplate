@@ -235,7 +235,7 @@ class _CreateServiceScreenState extends State<CreateServiceScreen> {
             ),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
-              value: _selectedCategory,
+          
               decoration: const InputDecoration(
                 labelText: 'Catégorie',
                 border: OutlineInputBorder(),
