@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android APK & AAB
 
 on:
   push:
@@ -14,14 +14,25 @@ jobs:
         with:
           channel: 'stable'
       - name: Initialize Android project structure
-        run: flutter create --platforms=android .
+        run: flutter create --platforms=android --org com.lionnel.freelance --project-name freelance_marketplace .
+      - name: Configure Android permissions for links & internet
+        run: |
+          sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <queries>\n        <intent>\n            <action android:name="android.intent.action.VIEW" \/>\n            <data android:scheme="https" \/>\n        <\/intent>\n    <\/queries>\n    <application/' android/app/src/main/AndroidManifest.xml
       - name: Get dependencies
         run: flutter pub get
-      - name: Build APK
-        run: flutter build apk --release
+      - name: Build APK & AAB
+        run: |
+          flutter build apk --release
+          flutter build appbundle --release
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: app-freelance-release
+          name: app-freelance-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+      - name: Upload Play Store AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-freelance-playstore-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          
           
