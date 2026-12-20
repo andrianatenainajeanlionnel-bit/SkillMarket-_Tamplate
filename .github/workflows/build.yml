@@ -21,8 +21,10 @@ jobs:
           sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <queries>\n        <intent>\n            <action android:name="android.intent.action.VIEW" \/>\n            <data android:scheme="https" \/>\n        <\/intent>\n    <\/queries>\n    <application/' android/app/src/main/AndroidManifest.xml
       - name: Generate SkillMarket Icon (White S on Green)
         run: |
+          pip install pillow
           python3 -c "
           from PIL import Image, ImageDraw, ImageFont
+          import glob, os
           for folder, size in [('mipmap-mdpi',48),('mipmap-hdpi',72),('mipmap-xhdpi',96),('mipmap-xxhdpi',144),('mipmap-xxxhdpi',192)]:
               img = Image.new('RGBA', (size, size), (0, 177, 79, 255))
               draw = ImageDraw.Draw(img)
@@ -36,6 +38,8 @@ jobs:
               w, h = bbox[2] - bbox[0], bbox[3] - bbox[1]
               draw.text(((size - w) / 2 - bbox[0], (size - h) / 2 - bbox[1]), 'S', fill=(255, 255, 255, 255), font=font)
               img.save(f'android/app/src/main/res/{folder}/ic_launcher.png')
+          for f in glob.glob('android/app/src/main/res/mipmap-anydpi-v26/*.xml'):
+              os.remove(f)
           "
       - name: Get dependencies
         run: flutter pub get
