@@ -1,4 +1,4 @@
-name: Build Android APK & AAB
+name: Build SkillMarket APK & AAB
 
 on:
   push:
@@ -14,10 +14,29 @@ jobs:
         with:
           channel: 'stable'
       - name: Initialize Android project structure
-        run: flutter create --platforms=android --org com.lionnel.freelance --project-name freelance_marketplace .
-      - name: Configure Android permissions for links & internet
+        run: flutter create --platforms=android --org com.lionnel.skillmarket --project-name skillmarket .
+      - name: Set App Name to SkillMarket & Configure Permissions
         run: |
+          sed -i 's/android:label="[^"]*"/android:label="SkillMarket"/' android/app/src/main/AndroidManifest.xml
           sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <queries>\n        <intent>\n            <action android:name="android.intent.action.VIEW" \/>\n            <data android:scheme="https" \/>\n        <\/intent>\n    <\/queries>\n    <application/' android/app/src/main/AndroidManifest.xml
+      - name: Generate SkillMarket Icon (White S on Green)
+        run: |
+          python3 -c "
+          from PIL import Image, ImageDraw, ImageFont
+          for folder, size in [('mipmap-mdpi',48),('mipmap-hdpi',72),('mipmap-xhdpi',96),('mipmap-xxhdpi',144),('mipmap-xxxhdpi',192)]:
+              img = Image.new('RGBA', (size, size), (0, 177, 79, 255))
+              draw = ImageDraw.Draw(img)
+              border = max(2, size // 18)
+              draw.rectangle([0, 0, size-1, size-1], outline=(0, 122, 54, 255), width=border)
+              try:
+                  font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', int(size * 0.65))
+              except:
+                  font = ImageFont.load_default()
+              bbox = draw.textbbox((0, 0), 'S', font=font)
+              w, h = bbox[2] - bbox[0], bbox[3] - bbox[1]
+              draw.text(((size - w) / 2 - bbox[0], (size - h) / 2 - bbox[1]), 'S', fill=(255, 255, 255, 255), font=font)
+              img.save(f'android/app/src/main/res/{folder}/ic_launcher.png')
+          "
       - name: Get dependencies
         run: flutter pub get
       - name: Build APK & AAB
@@ -27,12 +46,11 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: app-freelance-apk
+          name: SkillMarket-apk
           path: build/app/outputs/flutter-apk/app-release.apk
       - name: Upload Play Store AAB
         uses: actions/upload-artifact@v4
         with:
-          name: app-freelance-playstore-aab
+          name: SkillMarket-playstore-aab
           path: build/app/outputs/bundle/release/app-release.aab
-          
           
