@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-const String supabaseUrl = 'https://supabase.co';
+const String supabaseUrl = 'https://fwgubrcseaenzfwtxyiusupabase.co';
 const String supabaseAnonKey = 'sb_publishable_FjPxUD1ZrE84kvRVbcY-Mg_Nlv7ehEa';
 
 Future<void> main() async {
