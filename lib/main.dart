@@ -994,7 +994,7 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
             TextField(
               controller: _symbolController,
               decoration: const InputDecoration(
-                labelText: 'Symbole devise locale (ex: Ar, FCFA, $, ou laisser vide)',
+                labelText: 'Symbole devise locale (ex: Ar, FCFA, USD)',
                 border: OutlineInputBorder(),
               ),
             ),
