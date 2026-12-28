@@ -3,8 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-const String supabaseUrl = 'https://fwgubrcseaenzfwtxyiu.supabase.co';
-const String supabaseAnonKey = 'sb_publishable_FjPxUD1ZrE84kvRVbcY-Mg_Nlv7ehEa';
+const String supabaseUrl = 'YOUR_SUPABASE_URL';
+const String supabaseAnonKey = 'YOUR_SUPABASE_ANON_KEY';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
